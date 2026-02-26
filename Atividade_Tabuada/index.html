@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel de Tabuadas Dinâmico</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            background-color: rgb(0, 0, 82);
+        }
+
+        h1 {
+            color: #ffffff;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Container das tabuadas */
+        #resultado {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* Card de cada tabuada */
+        .card {
+            background-color: rgb(0, 0, 0);
+            border-radius: 10px;
+            padding: 15px;
+            width: 150px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: left;
+            color: white;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            text-align: center;
+            color: #007bff;
+        }
+
+        .linha {
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Painel de Tabuadas</h1>
+
+    <button onclick="gerarTabuadas()">Gerar Tabuadas</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function gerarTabuadas() {
+
+            // Limpa o conteúdo para evitar duplicação
+            let conteudo = "";
+
+            // 🔁 Laço Externo (1 até 10)
+            for (let numero = 1; numero <= 10; numero++) {
+
+                conteudo += `<div class="card">`;
+                conteudo += `<h3>Tabuada do ${numero}</h3>`;
+
+                // 🔁 Laço Interno (1 até 10)
+                for (let multiplicador = 1; multiplicador <= 10; multiplicador++) {
+
+                    let resultado = numero * multiplicador;
+
+                    conteudo += `
+                        <div class="linha">
+                            ${numero} x ${multiplicador} = ${resultado}
+                        </div>
+                    `;
+                }
+
+                conteudo += `</div>`;
+            }
+
+            // 🖥 Manipulação do DOM
+            document.getElementById("resultado").innerHTML = conteudo;
+        }
+    </script>
+
+</body>
+</html>
